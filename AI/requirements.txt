@@ -15,6 +15,9 @@ numpy==1.26.4
 # Local LLM / embeddings
 ollama>=0.4
 
+# Evaluation (eval/type_table.py: 데이터 설명서 PDF 파싱)
+pypdf>=5.0
+
 # Tests
 pytest>=8.0
 httpx==0.28.1

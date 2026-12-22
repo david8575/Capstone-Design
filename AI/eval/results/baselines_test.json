@@ -1,0 +1,72 @@
+{
+  "always_50": {
+    "n": 473,
+    "coverage": 1.0,
+    "rate_mae": 29.26,
+    "rate_mae_ci95": [
+      27.8964,
+      30.7188
+    ],
+    "rate_exact": 0.0106,
+    "rate_exact_ci95": [
+      0.0021,
+      0.0211
+    ],
+    "rate_within10": 0.1712,
+    "side_acc": 0.0106
+  },
+  "global_majority": {
+    "n": 473,
+    "coverage": 1.0,
+    "rate_mae": 24.778,
+    "rate_mae_ci95": [
+      22.5053,
+      26.9027
+    ],
+    "rate_exact": 0.2622,
+    "rate_exact_ci95": [
+      0.222,
+      0.3002
+    ],
+    "rate_within10": 0.5307,
+    "side_acc": 0.6765
+  },
+  "place_majority": {
+    "n": 473,
+    "coverage": 1.0,
+    "rate_mae": 30.4017,
+    "rate_mae_ci95": [
+      27.3573,
+      33.6364
+    ],
+    "rate_exact": 0.3911,
+    "rate_exact_ci95": [
+      0.3425,
+      0.4334
+    ],
+    "rate_within10": 0.4989,
+    "side_acc": 0.6385,
+    "type_n": 473,
+    "type_top1": 0.2622,
+    "type_top5": 0.6554
+  },
+  "oracle_type": {
+    "n": 473,
+    "coverage": 1.0,
+    "rate_mae": 0.3383,
+    "rate_mae_ci95": [
+      0.0423,
+      0.6765
+    ],
+    "rate_exact": 0.9894,
+    "rate_exact_ci95": [
+      0.9789,
+      0.9979
+    ],
+    "rate_within10": 0.9915,
+    "side_acc": 0.9937,
+    "type_n": 473,
+    "type_top1": 1.0,
+    "type_top5": 1.0
+  }
+}

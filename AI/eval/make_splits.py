@@ -2,6 +2,7 @@
 실행 (AI 폴더에서): python -m eval.make_splits
 """
 import csv
+import hashlib
 import json
 import random
 from collections import defaultdict
@@ -37,7 +38,9 @@ def main():
                    ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    digest = hashlib.sha256(SPLITS_JSON.read_bytes()).hexdigest()
     print(f"\n저장: {SPLITS_JSON} (dev {len(dev)} / test {len(test)})")
+    print(f"sha256: {digest}")   # README에 기록 → 다른 사람이 같은 분할인지 확인
 
 
 if __name__ == "__main__":
