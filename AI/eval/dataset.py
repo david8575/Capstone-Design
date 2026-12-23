@@ -20,7 +20,7 @@ def load_split(name: str) -> list[str]:
 
 
 def load_types() -> dict[int, dict]:
-    """사고유형 번호 → {description, rate_a, rate_b}"""
+    """사고유형 번호 -> {description, rate_a, rate_b}"""
     with TYPES_CSV.open(encoding="utf-8") as f:
         return {
             int(r["type_id"]): {**r, "rate_a": int(r["rate_a"]), "rate_b": int(r["rate_b"])}

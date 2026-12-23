@@ -14,6 +14,18 @@ TYPES_CSV = AI_DIR / "data" / "accident_types.csv"
 OBJECTS = ("차대차", "차대보행자", "차대자전거", "차대이륜차", "차대 이륜차")
 ROW_END = re.compile(r"(\d+) (\d+) (\d+)$")          # ... 과실A 과실B 사고유형번호
 
+# PDF 페이지 경계에서 셀 조각이 다음 행으로 넘어간 행 (설명서 원문 대조 후 수동 수정)
+MANUAL_FIXES = {
+    54: "사거리교차로(신호등 없음) 2개 차량이 나란히 통행 가능한 차로폭 후행 직진(차로 우측) 선행 우회전(차로 좌측)",
+    55: "사거리교차로(신호등 없음) 좌/우회전 각도가 90도 미만 후행 직진 선행 좌회전",
+}
+
+
+def clean(desc: str) -> str:
+    """PDF 줄바꿈으로 쪼개진 단어, 중복 공백 정리"""
+    desc = desc.replace("(신 호등", "(신호등")
+    return re.sub(r"\s+", " ", desc).strip()
+
 
 def extract_text() -> str:
     pdf = next(DOCS_DIR.glob("*데이터설명서*.pdf"))
@@ -30,19 +42,19 @@ def parse_types(text: str) -> dict[int, dict]:
         # 페이지 구분선, 쪽 번호, 표 머리글은 건너뜀
         if not line or re.fullmatch(r"- \d+ -", line) or line.startswith("사고객체 사고장소"):
             continue
-        buf = f"{buf} {line}".strip()      # PDF에서 한 행이 여러 줄로 쪼개진 경우 이어붙임
+        buf = f"{buf} {line}".strip()      
         m = ROW_END.search(buf)
         if not m:
             continue
         body = buf[:m.start()].strip()
-        for o in OBJECTS:                  # 사고대상은 그룹 첫 행에만 적혀 있음
+        for o in OBJECTS:                  
             if body.startswith(o + " "):
                 obj, body = o.replace(" ", ""), body[len(o):].strip()
         type_id = int(m.group(3))
         types[type_id] = {
             "type_id": type_id,
             "object": obj,
-            "description": body,
+            "description": MANUAL_FIXES.get(type_id, clean(body)),
             "rate_a": int(m.group(1)),
             "rate_b": int(m.group(2)),
         }
