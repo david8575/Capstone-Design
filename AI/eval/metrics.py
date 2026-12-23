@@ -65,3 +65,31 @@ def compute_metrics(preds: list[dict], gts: dict[str, dict]) -> dict:
     if top1:
         out |= {"type_n": len(top1), "type_top1": mean(top1), "type_top5": mean(top5)}
     return out
+
+def compute_user_metrics(preds: list[dict], gts: dict[str, dict], assumed_user: str = "A") -> dict:
+    """
+    1인칭(블랙박스) 영상에서 '사용자 본인 과실'로 안내된 값의 정확도
+
+    정답: 1인칭 영상의 촬영 차량(=사용자) = B (데이터 설명서) -> 사용자 과실 = rate_b
+    시스템이 사용자=A 로 가정하면 안내 과실 = 예측 rate_a, B 로 가정하면 100 - 예측 rate_a
+    """
+    abs_err, exact = [], []
+    for p in preds:
+        g = gts[p["video_name"]]
+        if g["point_of_view"] != "1":     # 3인칭(CCTV 등)은 사용자 차량이 없음
+            continue
+        pred_a = 50 if p.get("rate_a") is None else p["rate_a"]
+        told = pred_a if assumed_user == "A" else 100 - pred_a
+        truth = int(g["rate_b"])
+        abs_err.append(abs(told - truth))
+        exact.append(float(told == truth))
+
+    mean = lambda xs: round(sum(xs) / len(xs), 4)
+    return {
+        "n": len(abs_err),
+        "assumed_user": assumed_user,
+        "user_fault_mae": mean(abs_err),
+        "user_fault_mae_ci95": bootstrap_ci(abs_err),
+        "user_fault_exact": mean(exact),
+        "user_fault_exact_ci95": bootstrap_ci(exact),
+    }

@@ -68,5 +68,35 @@
     "type_n": 203,
     "type_top1": 1.0,
     "type_top5": 1.0
+  },
+  "oracle_type_user_view": {
+    "assume_A": {
+      "n": 162,
+      "assumed_user": "A",
+      "user_fault_mae": 56.9753,
+      "user_fault_mae_ci95": [
+        52.5309,
+        61.2963
+      ],
+      "user_fault_exact": 0.0123,
+      "user_fault_exact_ci95": [
+        0.0,
+        0.0309
+      ]
+    },
+    "assume_B": {
+      "n": 162,
+      "assumed_user": "B",
+      "user_fault_mae": 0.1852,
+      "user_fault_mae_ci95": [
+        0.0,
+        0.5556
+      ],
+      "user_fault_exact": 0.9938,
+      "user_fault_exact_ci95": [
+        0.9815,
+        1.0
+      ]
+    }
   }
 }

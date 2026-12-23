@@ -6,7 +6,7 @@ import json
 from collections import Counter, defaultdict
 
 from eval.dataset import RESULTS_DIR, load_labels, load_split, load_types
-from eval.metrics import compute_metrics
+from eval.metrics import compute_metrics, compute_user_metrics
 
 
 def main():
@@ -50,6 +50,11 @@ def main():
         preds = [{"video_name": n, **predict(gts[n])} for n in names]
         m = compute_metrics(preds, gts)
         results[sys_name] = m
+        if sys_name == "oracle_type":
+            results["oracle_type_user_view"] = {
+                "assume_A": compute_user_metrics(preds, gts, "A"),
+                "assume_B": compute_user_metrics(preds, gts, "B")
+            }
         print(f"{sys_name:18s} {m['rate_mae']:6.1f} {m['rate_exact']:7.3f} {m['rate_within10']:6.3f} "
               f"{m['side_acc']:6.3f} {m.get('type_top1', float('nan')):6.3f} {m.get('type_top5', float('nan')):6.3f}")
 

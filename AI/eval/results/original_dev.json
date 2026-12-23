@@ -1,0 +1,86 @@
+{
+  "system": "original",
+  "split": "dev",
+  "config": {
+    "llm_model": "gemma4:31b",
+    "embed_model": "bge-m3",
+    "llm_options": {
+      "temperature": 0,
+      "think": false
+    },
+    "search_k": 5,
+    "place_filter": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.7.0",
+    "ultralytics": "8.3.129",
+    "opencv-python": "4.11.0.86",
+    "numpy": "1.26.4",
+    "norfair": "2.3.0",
+    "ollama": "0.6.3"
+  },
+  "metrics": {
+    "n": 203,
+    "coverage": 1.0,
+    "rate_mae": 37.931,
+    "rate_mae_ci95": [
+      35.1232,
+      40.9606
+    ],
+    "rate_exact": 0.0443,
+    "rate_exact_ci95": [
+      0.0197,
+      0.0739
+    ],
+    "rate_within10": 0.1182,
+    "side_acc": 0.4039,
+    "type_n": 203,
+    "type_top1": 0.0099,
+    "type_top5": 0.0246
+  },
+  "diagnostics": {
+    "n_errors": 0,
+    "top1_type_distinct": 10,
+    "top1_type_most_common": [
+      [
+        52,
+        73
+      ],
+      [
+        58,
+        45
+      ],
+      [
+        100,
+        26
+      ],
+      [
+        15,
+        22
+      ],
+      [
+        55,
+        15
+      ]
+    ],
+    "seconds_median": 13.36,
+    "seconds_mean": 11.96,
+    "seconds_total_min": 40.5,
+    "needs_confirmation_rate": 0.2463
+  },
+  "user_view": {
+    "n": 162,
+    "assumed_user": "A",
+    "user_fault_mae": 31.2346,
+    "user_fault_mae_ci95": [
+      27.4691,
+      35.1543
+    ],
+    "user_fault_exact": 0.142,
+    "user_fault_exact_ci95": [
+      0.0926,
+      0.1975
+    ]
+  }
+}
