@@ -24,10 +24,18 @@ from eval.metrics import compute_metrics, compute_user_metrics
 
 PREDS_DIR = AI_DIR / "data" / "preds"
 
+# 원본 어댑터 기반 변형 (3단계 누적 개선, 각 단계는 이전 단계를 포함)
+#  - original    : 개선 전 (git 태그 baseline-original 시점의 app 코드로 측정)
+#  - s3_1_cache  : YOLO 결과 재사용 (분석 출력은 원본과 동일해야 함)
+ORIGINAL_VARIANTS = {
+    "original": {},
+    "s3_1_cache": {},
+}
+
 
 def get_system(name: str):
     """시스템 이름 -> (predict 함수, 설정 기록). import 는 필요할 때만 (시스템마다 의존성이 다름)"""
-    if name == "original":
+    if name in ORIGINAL_VARIANTS:
         from eval import original_adapter
         from eval.type_index import EMBED_MODEL
         return original_adapter.predict, {
@@ -36,6 +44,7 @@ def get_system(name: str):
             "llm_options": {"temperature": 0, "think": False},
             "search_k": 5,
             "place_filter": False,
+            "variant": name,
         }
     raise ValueError(f"알 수 없는 시스템: {name}")
 
@@ -75,6 +84,12 @@ def summarize(preds: list[dict]) -> dict:
         "seconds_mean": round(statistics.mean(secs), 2),
         "seconds_total_min": round(sum(secs) / 60, 1),
     }
+
+    yolo = [p["yolo"] for p in ok if p.get("yolo") and p["yolo"]["calls"] is not None]
+    if yolo:
+        out["yolo_requests_mean"] = round(statistics.mean(y["requests"] for y in yolo), 1)
+        out["yolo_calls_mean"] = round(statistics.mean(y["calls"] for y in yolo), 1)
+
     if any("needs_confirmation" in p for p in ok):
         out["needs_confirmation_rate"] = round(
             sum(bool(p.get("needs_confirmation")) for p in ok) / len(ok), 4

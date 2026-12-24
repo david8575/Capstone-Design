@@ -106,6 +106,10 @@ def predict(row: dict, types: dict) -> dict:
         "analysis": analysis,
         "needs_confirmation": needs_confirmation,
         "sentence": sentence,
+        "yolo": {
+            "requests": getattr(analyzer.model, "requests",  None),
+            "calls": getattr(analyzer.model, "calls", None),
+        },
         "seconds": {
             "analyze": round(t1 - t0, 2),
             "sentence": round(t2 - t1, 2),

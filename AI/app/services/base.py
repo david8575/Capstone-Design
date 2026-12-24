@@ -1,6 +1,25 @@
 import cv2
 from ultralytics import YOLO
 
+class CachedYOLO:
+    """
+    같은 프레임의 결과를 재사용
+    """
+    def __init__(self, model):
+        self._model = model
+        self.names = model.names
+        self._cache = {}
+        self.requests = 0
+        self.calls = 0
+
+    def predict(self, frame, **kwargs):
+        self.requests += 1
+        key = id(frame)
+        if key not in self._cache:
+            self.calls += 1
+            self._cache[key] = self._model.predict(frame, **kwargs)
+        return self._cache[key]
+
 class BaseAccidentAnalyzer:
     def __init__(self, video_path: str):
         self.video_path = video_path
@@ -37,7 +56,7 @@ class BaseAccidentAnalyzer:
         print(f"[YOLO 모델 로딩 시도] {model_path}")
 
         try:
-            return YOLO(model_path)
+            return CachedYOLO(YOLO(model_path))
         except Exception as e:
             import traceback
             print("[YOLO 모델 로딩 실패]", str(e))
