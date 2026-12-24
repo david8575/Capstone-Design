@@ -30,6 +30,7 @@ PREDS_DIR = AI_DIR / "data" / "preds"
 ORIGINAL_VARIANTS = {
     "original": {},
     "s3_1_cache": {},
+    "s3_2_bugfix": {},
 }
 
 

@@ -1,0 +1,89 @@
+{
+  "system": "s3_2_bugfix",
+  "split": "dev",
+  "config": {
+    "llm_model": "gemma4:31b",
+    "embed_model": "bge-m3",
+    "llm_options": {
+      "temperature": 0,
+      "think": false
+    },
+    "search_k": 5,
+    "place_filter": false,
+    "variant": "s3_2_bugfix"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.7.0",
+    "ultralytics": "8.3.129",
+    "opencv-python": "4.11.0.86",
+    "numpy": "1.26.4",
+    "norfair": "2.3.0",
+    "ollama": "0.6.3"
+  },
+  "metrics": {
+    "n": 203,
+    "coverage": 1.0,
+    "rate_mae": 39.3103,
+    "rate_mae_ci95": [
+      36.4286,
+      42.3892
+    ],
+    "rate_exact": 0.0394,
+    "rate_exact_ci95": [
+      0.0148,
+      0.069
+    ],
+    "rate_within10": 0.1182,
+    "side_acc": 0.3941,
+    "type_n": 203,
+    "type_top1": 0.0099,
+    "type_top5": 0.0246
+  },
+  "diagnostics": {
+    "n_errors": 0,
+    "top1_type_distinct": 10,
+    "top1_type_most_common": [
+      [
+        52,
+        73
+      ],
+      [
+        58,
+        45
+      ],
+      [
+        100,
+        33
+      ],
+      [
+        15,
+        22
+      ],
+      [
+        55,
+        15
+      ]
+    ],
+    "seconds_median": 3.92,
+    "seconds_mean": 3.83,
+    "seconds_total_min": 13.0,
+    "yolo_requests_mean": 466.1,
+    "yolo_calls_mean": 133.3,
+    "needs_confirmation_rate": 0.2562
+  },
+  "user_view": {
+    "n": 162,
+    "assumed_user": "A",
+    "user_fault_mae": 30.2469,
+    "user_fault_mae_ci95": [
+      26.5123,
+      34.1667
+    ],
+    "user_fault_exact": 0.1543,
+    "user_fault_exact_ci95": [
+      0.1049,
+      0.2099
+    ]
+  }
+}

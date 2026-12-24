@@ -76,22 +76,21 @@ class VehicleToPedestrianAnalyzer(BaseAccidentAnalyzer):
                         red_light_detected = True
                         red_light_frame_idx = idx
                 
-                for box in results.boxes:
-                    cls = int(box.cls[0])
-                    if self.model.names[cls] == "person":
-                        x1, y1, x2, y2 = map(int, box.xyxy[0])
-                        if y2 > frame.shape[0] * 0.8:
-                            pedestrian_entered = True
-                            enter_frame_index = idx
+            for box in results.boxes:
+                cls = int(box.cls[0])
+                if self.model.names[cls] == "person":
+                    x1, y1, x2, y2 = map(int, box.xyxy[0])
+                    if y2 > frame.shape[0] * 0.8:
+                        pedestrian_entered = True
+                        enter_frame_index = idx
 
-                
-                if red_light_detected and pedestrian_entered:
-                    break
+            if red_light_detected and pedestrian_entered:
+                break
 
-            if red_light_detected and pedestrian_entered and enter_frame_index >= red_light_frame_idx:
-                return True
-            else:
-                return False
+        if red_light_detected and pedestrian_entered and enter_frame_index >= red_light_frame_idx:
+            return True
+
+        return False
 
     def detect_crosswalk_violation(self):
         """
@@ -136,7 +135,7 @@ class VehicleToPedestrianAnalyzer(BaseAccidentAnalyzer):
                     red_ratio = np.sum(red_mask) / red_mask.size
                     if red_ratio > 0.2:
                         red_light_detected = True
-                        red_light_frame_index = idx
+                        red_light_frame_idx = idx
                 
                 elif label == "crosswalk":
                     x1, y1, x2, y2 = map(int, box.xyxy[0])

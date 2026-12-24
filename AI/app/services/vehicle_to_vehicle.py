@@ -55,7 +55,7 @@ class VehicleToVehicleAnalyzer(BaseAccidentAnalyzer):
 
         return results
 
-    def draw_tracked_objects(frame, tracked_objects):
+    def draw_tracked_objects(self, frame, tracked_objects):
         for obj in tracked_objects:
             track_id = obj.id
             cx, cy = map(int, obj.estimate[0])
@@ -315,7 +315,7 @@ class VehicleToVehicleAnalyzer(BaseAccidentAnalyzer):
 
         # 차량 진행 평균 방향
         if not vehicle_angles:
-            return "판단 불가: 차량궤적 부족"
+            return "판단불가: 차량궤적 부족"
         
         avg_vehicle_angle = sum(vehicle_angles) / len(vehicle_angles)
 
@@ -405,7 +405,7 @@ class VehicleToVehicleAnalyzer(BaseAccidentAnalyzer):
 
         # optional: 선진입 여부 확인
         prior_entry_result = self.detect_prior_entry()
-        if prior_entry_result == "판단불가" or prior_entry_result == "미적용":
+        if isinstance(prior_entry_result, str):
             prior_entry_result = False  # 판단불가일 경우, 보수적으로 후진입 처리
 
         if prior_entry_result is True:
