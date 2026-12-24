@@ -31,6 +31,7 @@ ORIGINAL_VARIANTS = {
     "original": {},
     "s3_1_cache": {},
     "s3_2_bugfix": {},
+    "s3_3_sentence": {"place_in_sentence": True, "explicit_flags": True},
 }
 
 
@@ -39,13 +40,16 @@ def get_system(name: str):
     if name in ORIGINAL_VARIANTS:
         from eval import original_adapter
         from eval.type_index import EMBED_MODEL
-        return original_adapter.predict, {
+        from functools import partial
+        opts = ORIGINAL_VARIANTS[name]
+        return partial(original_adapter.predict, **opts), {
             "llm_model": original_adapter.LLM_MODEL,
             "embed_model": EMBED_MODEL,
             "llm_options": {"temperature": 0, "think": False},
             "search_k": 5,
             "place_filter": False,
             "variant": name,
+            "options": opts,
         }
     raise ValueError(f"알 수 없는 시스템: {name}")
 
