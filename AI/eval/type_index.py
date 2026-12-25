@@ -53,7 +53,7 @@ def build() -> None:
     print(f"저장: {INDEX_NPZ}  (사고유형 {len(ids)}종, 차원 {vecs.shape[1]}, 모델 {EMBED_MODEL})")
 
 
-def search(query: str, k: int = 5) -> list[tuple[int, float]]:
+def search(query: str, k: int = 5, allowed: set[int] | None = None) -> list[tuple[int, float]]:
     """질의 문장과 가장 비슷한 사고유형 k개 -> [(type_id, 유사도), ...]"""
     global _cache
     if _cache is None:
@@ -62,6 +62,10 @@ def search(query: str, k: int = 5) -> list[tuple[int, float]]:
     ids, vecs = _cache
 
     scores = vecs @ embed([query])[0]
+
+    if allowed is not None:
+        scores = np.where(np.isin(ids, list(allowed)), scores, -np.inf)
+
     top = np.argsort(-scores)[:k]
     return [(int(ids[i]), float(scores[i])) for i in top]
 

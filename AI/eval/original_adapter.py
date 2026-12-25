@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import time
+from collections import defaultdict
 
 import ollama
 from dotenv import load_dotenv
@@ -42,7 +43,17 @@ PLACE_TEXT = {
     "T자형교차로": "T자형 교차로",
     "직선도로": "직선 도로",
 }
+_place_types = None
 
+def place_candidates(place_folder: str) -> set[int]:
+    """Training 라벨에서 해당 장소에 등장한 사고유형 (검색 후보 / 4단계 VLM 후보)"""
+    global _place_types
+    if _place_types is None:
+        _place_types = defaultdict(set)
+        for r in load_labels():
+            if r["split"] == "train":
+                _place_types[r["place_folder"]].add(int(r["accident_type"]))
+    return _place_types[place_folder]
 
 def describe_flag(key: str, value) -> str | None:
     """원본 판정값 중 뜻이 모호한 것을 명확한 문장으로 (해당 없으면 None -> 원본 방식)"""
@@ -105,7 +116,11 @@ def analysis_to_sentence(analysis: dict, place: str | None = None, explicit_flag
     return resp["message"]["content"].strip()
 
 
-def predict(row: dict, types: dict, place_in_sentence: bool = False, explicit_flags: bool = False) -> dict:
+def predict(row: dict, 
+            types: dict, 
+            place_in_sentence: bool = False, 
+            explicit_flags: bool = False, 
+            place_filter: bool = False) -> dict:
     """labels.csv 한 행 -> 예측 (eval.metrics 공통 형식 + 분석용 부가 정보)"""
     t0 = time.perf_counter()
     analyzer = VehicleToVehicleAnalyzer(
@@ -121,7 +136,8 @@ def predict(row: dict, types: dict, place_in_sentence: bool = False, explicit_fl
     sentence = analysis_to_sentence(analysis, place=place, explicit_flags=explicit_flags)
     t2 = time.perf_counter()
 
-    hits = search(sentence, k=5)
+    allowed = place_candidates(row["place_folder"]) if place_filter else None
+    hits = search(sentence, k=5, allowed=allowed)
     t3 = time.perf_counter()
 
     return {

@@ -32,6 +32,7 @@ ORIGINAL_VARIANTS = {
     "s3_1_cache": {},
     "s3_2_bugfix": {},
     "s3_3_sentence": {"place_in_sentence": True, "explicit_flags": True},
+    "s3_4_filter": {"place_in_sentence": True, "explicit_flags": True, "place_filter": True},
 }
 
 
@@ -47,7 +48,7 @@ def get_system(name: str):
             "embed_model": EMBED_MODEL,
             "llm_options": {"temperature": 0, "think": False},
             "search_k": 5,
-            "place_filter": False,
+            "place_filter": opts.get("place_filter", False),
             "variant": name,
             "options": opts,
         }
