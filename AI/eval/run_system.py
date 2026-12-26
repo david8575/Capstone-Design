@@ -15,6 +15,7 @@ import platform
 import statistics
 import time
 import traceback
+import sys
 from collections import Counter
 from importlib.metadata import PackageNotFoundError, version
 
@@ -29,6 +30,7 @@ PREDS_DIR = AI_DIR / "data" / "preds"
 #  - s3_1_cache  : YOLO 결과 재사용 (분석 출력은 원본과 동일해야 함)
 ORIGINAL_VARIANTS = {
     "original": {},
+    "s3_0_nocache": {"yolo_cache": False},
     "s3_1_cache": {},
     "s3_2_bugfix": {},
     "s3_3_sentence": {"place_in_sentence": True, "explicit_flags": True},
@@ -123,20 +125,30 @@ def main():
     todo = [n for n in names if n not in done]
     print(f"{args.system}/{args.split}: {len(names)}개 중 완료 {len(names) - len(todo)}, 남은 {len(todo)}")
 
-    with path.open("a", encoding="utf-8") as f:
-        for i, name in enumerate(todo, 1):
-            t0 = time.perf_counter()
-            try:
-                pred = predict(labels[name], types)
-            except Exception as e:
-                traceback.print_exc()
-                pred = {"video_name": name, "rate_a": None, "types": None,
-                        "error": f"{type(e).__name__}: {e}"}
-            pred["total_seconds"] = round(time.perf_counter() - t0, 2)
-            f.write(json.dumps(pred, ensure_ascii=False) + "\n")
-            f.flush()
-            print(f"[{i}/{len(todo)}] {name}  예측 A {pred['rate_a']} / 정답 A {labels[name]['rate_a']}"
-                  f"  ({pred['total_seconds']}s)", flush=True)
+    lock = path.with_suffix(".lock")
+
+    if lock.exists():
+        sys.exit(f"이미 실행 중: {lock}\n(실행 중이 아니라면 이 파일을 지우고 다시 실행)")
+
+    lock.touch()
+
+    try:
+        with path.open("a", encoding="utf-8") as f:
+                for i, name in enumerate(todo, 1):
+                    t0 = time.perf_counter()
+                    try:
+                        pred = predict(labels[name], types)
+                    except Exception as e:
+                        traceback.print_exc()
+                        pred = {"video_name": name, "rate_a": None, "types": None,
+                                "error": f"{type(e).__name__}: {e}"}
+                    pred["total_seconds"] = round(time.perf_counter() - t0, 2)
+                    f.write(json.dumps(pred, ensure_ascii=False) + "\n")
+                    f.flush()
+                    print(f"[{i}/{len(todo)}] {name}  예측 A {pred['rate_a']} / 정답 A {labels[name]['rate_a']}"
+                          f"  ({pred['total_seconds']}s)", flush=True)
+    finally:
+        lock.unlink(missing_ok=True)
 
     all_preds = load_preds(path)
     preds = [all_preds[n] for n in names]
@@ -147,7 +159,10 @@ def main():
         "versions": lib_versions(),
         "metrics": compute_metrics(preds, labels),
         "diagnostics": summarize(preds),
-        "user_view": compute_user_metrics(preds, labels, assumed_user="A")
+        "user_view": {
+            "assume_A": compute_user_metrics(preds, labels, "A"), 
+            "assume_B": compute_user_metrics(preds, labels, "B"),
+        }
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

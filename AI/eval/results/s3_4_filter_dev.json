@@ -78,17 +78,33 @@
     "needs_confirmation_rate": 0.2562
   },
   "user_view": {
-    "n": 162,
-    "assumed_user": "A",
-    "user_fault_mae": 33.8272,
-    "user_fault_mae_ci95": [
-      29.8457,
-      37.8395
-    ],
-    "user_fault_exact": 0.1296,
-    "user_fault_exact_ci95": [
-      0.0802,
-      0.1852
-    ]
+    "assume_A": {
+      "n": 162,
+      "assumed_user": "A",
+      "user_fault_mae": 33.8272,
+      "user_fault_mae_ci95": [
+        29.8457,
+        37.8395
+      ],
+      "user_fault_exact": 0.1296,
+      "user_fault_exact_ci95": [
+        0.0802,
+        0.1852
+      ]
+    },
+    "assume_B": {
+      "n": 162,
+      "assumed_user": "B",
+      "user_fault_mae": 39.4444,
+      "user_fault_mae_ci95": [
+        34.784,
+        43.9815
+      ],
+      "user_fault_exact": 0.1296,
+      "user_fault_exact_ci95": [
+        0.0802,
+        0.1852
+      ]
+    }
   }
 }

@@ -120,12 +120,17 @@ def predict(row: dict,
             types: dict, 
             place_in_sentence: bool = False, 
             explicit_flags: bool = False, 
-            place_filter: bool = False) -> dict:
+            place_filter: bool = False,
+            yolo_cache: bool = True) -> dict:
     """labels.csv 한 행 -> 예측 (eval.metrics 공통 형식 + 분석용 부가 정보)"""
     t0 = time.perf_counter()
     analyzer = VehicleToVehicleAnalyzer(
         str(AI_DIR / row["video_path"]), "차대차", road_type_of(row["place_folder"])
     )
+
+    if not yolo_cache:
+        analyzer.model = analyzer.model._model
+
     analysis = analyzer.analyze()
     t1 = time.perf_counter()
 

@@ -9,7 +9,9 @@
       "think": false
     },
     "search_k": 5,
-    "place_filter": false
+    "place_filter": false,
+    "variant": "original",
+    "options": {}
   },
   "versions": {
     "python": "3.12.16",
@@ -70,17 +72,33 @@
     "needs_confirmation_rate": 0.2463
   },
   "user_view": {
-    "n": 162,
-    "assumed_user": "A",
-    "user_fault_mae": 31.2346,
-    "user_fault_mae_ci95": [
-      27.4691,
-      35.1543
-    ],
-    "user_fault_exact": 0.142,
-    "user_fault_exact_ci95": [
-      0.0926,
-      0.1975
-    ]
+    "assume_A": {
+      "n": 162,
+      "assumed_user": "A",
+      "user_fault_mae": 31.2346,
+      "user_fault_mae_ci95": [
+        27.4691,
+        35.1543
+      ],
+      "user_fault_exact": 0.142,
+      "user_fault_exact_ci95": [
+        0.0926,
+        0.1975
+      ]
+    },
+    "assume_B": {
+      "n": 162,
+      "assumed_user": "B",
+      "user_fault_mae": 40.1235,
+      "user_fault_mae_ci95": [
+        36.9136,
+        43.2099
+      ],
+      "user_fault_exact": 0.0494,
+      "user_fault_exact_ci95": [
+        0.0185,
+        0.0864
+      ]
+    }
   }
 }

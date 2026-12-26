@@ -1,0 +1,106 @@
+{
+  "system": "s3_0_nocache",
+  "split": "dev",
+  "config": {
+    "llm_model": "gemma4:31b",
+    "embed_model": "bge-m3",
+    "llm_options": {
+      "temperature": 0,
+      "think": false
+    },
+    "search_k": 5,
+    "place_filter": false,
+    "variant": "s3_0_nocache",
+    "options": {
+      "yolo_cache": false
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.7.0",
+    "ultralytics": "8.3.129",
+    "opencv-python": "4.11.0.86",
+    "numpy": "1.26.4",
+    "norfair": "2.3.0",
+    "ollama": "0.6.3"
+  },
+  "metrics": {
+    "n": 203,
+    "coverage": 1.0,
+    "rate_mae": 38.4236,
+    "rate_mae_ci95": [
+      35.6404,
+      41.4778
+    ],
+    "rate_exact": 0.0443,
+    "rate_exact_ci95": [
+      0.0197,
+      0.0739
+    ],
+    "rate_within10": 0.1232,
+    "side_acc": 0.4138,
+    "type_n": 203,
+    "type_top1": 0.0099,
+    "type_top5": 0.0246
+  },
+  "diagnostics": {
+    "n_errors": 0,
+    "top1_type_distinct": 10,
+    "top1_type_most_common": [
+      [
+        52,
+        72
+      ],
+      [
+        58,
+        46
+      ],
+      [
+        100,
+        32
+      ],
+      [
+        15,
+        22
+      ],
+      [
+        55,
+        15
+      ]
+    ],
+    "seconds_median": 9.93,
+    "seconds_mean": 8.95,
+    "seconds_total_min": 30.3,
+    "needs_confirmation_rate": 0.2562
+  },
+  "user_view": {
+    "assume_A": {
+      "n": 162,
+      "assumed_user": "A",
+      "user_fault_mae": 31.358,
+      "user_fault_mae_ci95": [
+        27.5309,
+        35.4938
+      ],
+      "user_fault_exact": 0.1543,
+      "user_fault_exact_ci95": [
+        0.1049,
+        0.2099
+      ]
+    },
+    "assume_B": {
+      "n": 162,
+      "assumed_user": "B",
+      "user_fault_mae": 40.2469,
+      "user_fault_mae_ci95": [
+        36.9444,
+        43.8272
+      ],
+      "user_fault_exact": 0.0494,
+      "user_fault_exact_ci95": [
+        0.0185,
+        0.0802
+      ]
+    }
+  }
+}
